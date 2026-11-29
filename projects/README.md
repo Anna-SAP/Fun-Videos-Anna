@@ -1,6 +1,6 @@
 # 作品索引
 
-目录命名：`YYYY-MM-DD-NN-slug`。按日期排序，`NN` 是当天的序号，`slug` 用小写英文。文档里互相引用时用短名：**贝叶斯**、**NEON**、**AI 意识**、**NEON ×3**、**NEON 双马尾**、**剑来 · 陈平安**、**The Moment**、**Hold Me Slowly**、**WinWin 混剪**、**Bring Jensen Back**、**Bring Jensen Back · LED 墙**、**Bring Jensen Back 2.0**、**门没开，灯没关 · melody1**、**Countdown 43**、**Jensen's Back**、**兜一圈**、**别回答 · Coldwave**。
+目录命名：`YYYY-MM-DD-NN-slug`。按日期排序，`NN` 是当天的序号，`slug` 用小写英文。文档里互相引用时用短名：**贝叶斯**、**NEON**、**AI 意识**、**NEON ×3**、**NEON 双马尾**、**剑来 · 陈平安**、**The Moment**、**Hold Me Slowly**、**WinWin 混剪**、**Bring Jensen Back**、**Bring Jensen Back · LED 墙**、**Bring Jensen Back 2.0**、**门没开，灯没关 · melody1**、**Countdown 43**、**Jensen's Back**、**兜一圈**、**别回答 · Coldwave**、**天坑鹰猎**。
 
 每个作品目录的结构都一样：
 
@@ -57,6 +57,7 @@ scripts/       这个作品用到的脚本（可选）
 | | 分享版 | `variants/share/dou-yi-quan_share.mp4` | 2:47.2 | 1080×1920 | 49.6 MB | Claude |
 | [别回答 · Coldwave](2026-11-25-02-bie-huida-coldwave/) | **成片** | `media/bie-huida-coldwave.mp4` | 4:24.4 | 1080×1920 | 236.1 MB | Claude |
 | | 分享版 | `variants/share/bie-huida-coldwave_share.mp4` | 4:24.4 | 1080×1920 | 57.3 MB | Claude |
+| [天坑鹰猎](2026-11-29-01-tiankeng-baiying-cat-raised-eagle/) | **成片** | `media/tiankeng_cat-raised-eagle.mp4` | 1:16.5 | 1080×1920 | 32.1 MB | Claude |
 
 The Moment 的三条原画质版（7.0 Mbps，各约 163 MB）留在本机，没有入库；入库的是从分镜文件单独编码的 1.6 Mbps 分享版。
 
@@ -105,6 +106,7 @@ AI 意识  Gemini Notebook 方案三 ─┐
 - **竖屏构图**：NEON（分屏）、NEON ×3（三分屏 ↔ 全屏动态版式、主体跟随裁切）、贝叶斯 / AI 意识（相框嵌入）、剑来 · 陈平安（按脸取景，窗口避开硬字幕，甩镜）
 - **特效与动态字幕**：NEON ×3（霓虹扫线、扫描线变身）、剑来 · 陈平安（闪白、冲击缩放、RGB 错位、径向模糊、火星粒子、逐字落下的字幕）、The Moment（挂在变速时钟上的雨粒子；歌词版的起雾玻璃和手写歌词）、Hold Me Slowly（2D 流体里的发光墨字、水面雨纹、光束、副歌的光环）、Bring Jensen Back（盖章式逐字歌词、两端对齐的海报字、划掉 / 涂黑 / 重力掉落 / 倒带消失、LED 点阵墙、波普网格）、门没开，灯没关 · melody1（字是门板上的切口：几何 / 发光 / 染色三张图合成，辉光、放射光柱、灰尘、砸门的波纹；地面透视的光字；Drop 极性翻转）、Countdown 43（翻牌：上下两半的折叠动画、先翻过几个别的字再落定、快门内运动模糊；45 × 51 格、每块翻牌各有寿命的整面墙，清空和重写的波）、Jensen's Back（海报式撑满排版 + 逐字入场；每个段落一种程序材质：唱片、剪贴报纸、行情屏、负片、放射光、暖光；推镜 / 震动 / 色散 / 撕裂读伴奏里量到的鼓）
 - **人物混剪 / 选镜头**：剑来 · 陈平安（逐镜头认人，只用一个角色的镜头和台词）
+- **剧集片段 → 推广短视频**：天坑鹰猎（钩子前置 + 倒带、结尾留悬念；人声分离后换配乐；硬字幕修补后重排；花字和合成音效）
 - **转场 / 衔接设计**：WinWin 混剪（会呼吸的遮幅、甩镜推入、回声残影 + 低音交接、按亮度溶解，声音和画面一起转）、AI 意识（0.4 秒溶解）、NEON ×3（霓虹扫线、扫描线变身）
 - **语音识别 / 字幕**：AI 意识（ASR）、贝叶斯（硬字幕像素差分）、剑来 · 陈平安（硬字幕读台词时间，声谱图确认人声起止）、The Moment（whisper-1 词级时间取中位数，句首对着频谱图手工改）、Hold Me Slowly（人声分离 + 5 个本机 Whisper 模型交叉听写、候选打分、强制对齐，校对一份识别出来的 SRT）、Bring Jensen Back（Demucs 分离人声，中英混唱按字 / 按词强制对齐，每个单位 12 个估计取中位数）、门没开，灯没关 · melody1（Whisper 强制对齐 + MMS 的 CTC 对齐互相校验，一致处作锚点，频谱图手工修正 32 句）、Countdown 43（同样两个对齐器；句首以 Whisper 为准并用自由转写的词时间核对，口号段和机器人报数逐字手工给定）、Jensen's Back（CTC 逐句 + 整段 + 转写词时间取中位数；口号段手工定时）
 - **事实核对 / 纠错**：AI 意识（原话与骨架不符）、贝叶斯（先验 ≠ 偏见）
