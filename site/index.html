@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fun Videos · Anna — 用 AI 做科普短视频</title>
-  <meta name="description" content="十二支用 AI 做的短视频，以及它们的关键制作过程：从 Gemini Notebook 骨架加访谈证据的科普片，到先把一首歌量清楚、再做成的 MV 和歌词 MV。">
+  <meta name="description" content="十三支用 AI 做的短视频，以及它们的关键制作过程：从 Gemini Notebook 骨架加访谈证据的科普片，到先把一首歌量清楚、再做成的 MV 和歌词 MV，还有一条从剧集片段剪出来的推广短片。">
   <meta name="theme-color" content="#FAF8F4">
   <meta property="og:title" content="Fun Videos · Anna">
-  <meta property="og:description" content="十二支用 AI 做的短视频，以及它们是怎么做出来的。">
+  <meta property="og:description" content="十三支用 AI 做的短视频，以及它们是怎么做出来的。">
   <meta property="og:image" content="assets/posters/bayes.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23D9572A'/%3E%3Cpath d='M12.5 9.5v13l10-6.5z' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/style.css">
@@ -37,8 +37,8 @@
     <section class="hero" id="works" aria-labelledby="works-title">
       <div class="hero__intro">
         <p class="eyebrow">AI 科普短视频 · 学习记录</p>
-        <h1 id="works-title">十二支短片，和它们的制作过程。</h1>
-        <p class="hero__lede">解说骨架由 Gemini Notebook 生成；Claude 找来访谈原声作为证据、核对事实，再合成为成片。后两支从一首歌出发：先把歌量清楚，再做成 MV；第八支是歌词 MV，画面全部由程序计算，字是滴进夜水里的墨；第九支给别人剪的三段 MV 混剪重做转场；第十支是一首 4 分半的嘻哈，每个字都在被唱出来的那一帧盖到画面上，第二版把女主从"摆进去的 MC"改成渗进画面的见证者；第十一支是作者写自己这一年的歌，画面是机场里的一面翻牌屏，每个字在被唱出的那一帧翻到位；最新一支是为上海万达二十周年写的歌，一句歌词正好是唱片的一圈，唱完就刻进唱片。</p>
+        <h1 id="works-title">十三支短片，和它们的制作过程。</h1>
+        <p class="hero__lede">解说骨架由 Gemini Notebook 生成；Claude 找来访谈原声作为证据、核对事实，再合成为成片。后两支从一首歌出发：先把歌量清楚，再做成 MV；第八支是歌词 MV，画面全部由程序计算，字是滴进夜水里的墨；第九支给别人剪的三段 MV 混剪重做转场；第十支是一首 4 分半的嘻哈，每个字都在被唱出来的那一帧盖到画面上，第二版把女主从"摆进去的 MC"改成渗进画面的见证者；第十一支是作者写自己这一年的歌，画面是机场里的一面翻牌屏，每个字在被唱出的那一帧翻到位；第十二支是为上海万达二十周年写的歌，一句歌词正好是唱片的一圈，唱完就刻进唱片；最新一支把一段 3 分钟的剧集片段剪成推广短片，最好笑的一幕提到开头，结尾才揭开那只白毛团子是什么。</p>
         <a class="hero__more" href="#process">看看是怎么做的<span aria-hidden="true"> ↓</span></a>
       </div>
 
@@ -265,6 +265,22 @@
             <p class="work__idx">12 · 2026-11-25</p>
             <h2 class="work__title">兜一圈</h2>
             <p class="work__sub">MV · 一句一圈，刻进唱片</p>
+          </div>
+        </article>
+        <article class="work" style="--i:12">
+          <div class="player" id="hero-tiankeng" data-player>
+            <video preload="none" playsinline poster="assets/posters/tiankeng.jpg"
+                   src="projects/2026-11-29-01-tiankeng-baiying-cat-raised-eagle/media/tiankeng_cat-raised-eagle.mp4"
+                   aria-label="天坑鹰猎：把鹰当猫养"></video>
+            <button class="player__cover" type="button" aria-label="播放 天坑鹰猎：把鹰当猫养">
+              <span class="player__btn" aria-hidden="true"></span>
+              <span class="player__time" data-time>1:16</span>
+            </button>
+          </div>
+          <div class="work__meta">
+            <p class="work__idx">13 · 2026-11-29</p>
+            <h2 class="work__title">把鹰当猫养</h2>
+            <p class="work__sub">天坑鹰猎 · 剧集片段剪成的推广短片</p>
           </div>
         </article>
       </div>
@@ -1544,6 +1560,94 @@
             </p>
           </div>
         </article>
+
+        <!-- 13 天坑鹰猎 -->
+        <article class="case" id="case-tiankeng" aria-labelledby="case-tiankeng-title">
+          <div class="case__media">
+            <div class="viewer">
+              <div class="seg seg--block" role="group" aria-label="切换示意图与成片">
+                <button type="button" class="seg__btn" aria-pressed="true" data-for="case-tiankeng-player" data-still
+                        data-caption="四个时刻：钩子、倒带回蛋、几天后、揭晓">四个时刻</button>
+                <button type="button" class="seg__btn" aria-pressed="false" data-for="case-tiankeng-player"
+                        data-src="projects/2026-11-29-01-tiankeng-baiying-cat-raised-eagle/media/tiankeng_cat-raised-eagle.mp4"
+                        data-poster="assets/posters/tiankeng.jpg" data-time="1:16"
+                        data-caption="成片：3 分 18 秒的片段剪成 1 分 16 秒，1080×1920">成片 1:16</button>
+              </div>
+              <div class="player player--case is-still" id="case-tiankeng-player" data-player>
+                <video preload="none" playsinline poster="assets/posters/tiankeng.jpg"
+                       src="projects/2026-11-29-01-tiankeng-baiying-cat-raised-eagle/media/tiankeng_cat-raised-eagle.mp4"
+                       aria-label="天坑鹰猎：把鹰当猫养 成片"></video>
+                <button class="player__cover" type="button" aria-label="播放">
+                  <span class="player__btn" aria-hidden="true"></span>
+                  <span class="player__time" data-time>1:16</span>
+                </button>
+                <button type="button" class="player__still" data-lightbox data-src="assets/posters/tiankeng-states.jpg"
+                        aria-label="放大四个时刻示意图">
+                  <img src="assets/posters/tiankeng-states.jpg"
+                       alt="四个时刻：白毛团子啄破张保庆吹的泡泡，画面上一个“啪”字，标题是“把鹰当猫养是种什么体验”；油灯下他隔着窗看着篮子里的蛋，字幕“没接生过鹰啊”；一团白毛的正脸，花字“说好的鹰呢”，下方的养鹰档案写着“品种：？？？”；白团子的侧脸定格，金色的“海东青”三个字，档案里的品种填上了" width="720" height="1280" loading="lazy">
+                </button>
+              </div>
+              <p class="viewer__cap" data-viewer-cap>四个时刻：钩子、倒带回蛋、几天后、揭晓</p>
+            </div>
+          </div>
+
+          <div class="case__body">
+            <p class="case__kicker"><span>13 · 推广短片</span>2026-11-29 · 第三方素材 · Demucs 分离对白 + Whisper · 配乐 Kevin MacLeod（CC BY 4.0）· 剪辑合成 Claude</p>
+            <h3 class="case__title" id="case-tiankeng-title">天坑鹰猎：把鹰当猫养</h3>
+            <p class="case__lead">《天坑鹰猎》第 9 集里的 3 分 18 秒：张保庆孵出一只小鹰，几天后它长成一团白毛，被他同吃同睡当猫养，最后一口啄破了他最后一个泡泡糖。任务是剪成一条让人想去追剧的短视频。原片是顺着讲的，最好笑、不用任何背景就能看懂的画面在最后 15 秒，所以把它提到开头，标题问“把鹰当猫养是种什么体验”，再倒带回那颗蛋。片段里没人认得出这只鸟，四舅爷只说了一句“看不懂，就是个畜生”；成片把“它是海东青”留到片尾才说，然后停在剧名上。</p>
+
+            <dl class="facts">
+              <div><dt>原片 60 个镜头里用到的</dt><dd>26<small>个</small></dd></div>
+              <div><dt>修补掉原片字幕后重排的台词</dt><dd>23<small>句</small></dd></div>
+              <div><dt>配乐停顿后重新进来、对上剪辑点</dt><dd>2<small>处</small></dd></div>
+            </dl>
+
+            <ol class="steps">
+              <li><h4>先定钩子和结尾</h4><p>开头三秒是白毛团子啄破泡泡糖，花字只有一个“啪”；倒带之后按原片顺序讲：蛋裂了手足无措、“我也有鹰了”、几天后、“当猫养”、“自由生长”的后果。画面下方有一条“养鹰档案”，品种一栏空了一分钟，揭晓时才填上“海东青”。</p></li>
+              <li><h4>把原片的配乐拿掉</h4><p>人声分离把音轨分成对白和其余两路，其余那路从第 30 秒起一直有原片的配乐。成片只用对白那一路；鸟叫、啄击、扑翅这些高频短声，从另一路用 1.8 kHz 高通取回来。</p></li>
+              <li><h4>剪辑点让给曲子的停顿</h4><p>蛋的那一段用蹑手蹑脚的 <span lang="en">Sneaky Snitch</span>，白团子一出场换成 <span lang="en">Fluffing a Duck</span>。量到后一首中间停两次再进来：第一次落在张保庆开口“我这个当爹的讲究自由生长”，第二次落在泡泡糖被啄破、切到他脸的那一帧，啄破的那一下正好在曲子的空白里。</p></li>
+              <li><h4>修掉硬字幕，重排成大字</h4><p>源片只有 720×406，铺满竖屏要放大 4.7 倍，所以放进一个 1080×720 的窗口。原片字幕在底部一条 22 像素高的带里：逐帧找出细亮的笔画，按“字幕关于中线对称”定宽度再修补，这样旁边的白羽毛不会被当成字。台词在窗口下方重排，张保庆白色，四舅爷淡黄。</p></li>
+            </ol>
+
+            <aside class="note">
+              <p class="note__tag">注意</p>
+              <p>画面和对白来自《天坑鹰猎》第 9 集，版权属于片方，原片段不入库；两首配乐是 Kevin MacLeod 的作品（incompetech.com，CC BY 4.0），片尾有署名。“这只鹰日后是海东青”来自提示词里给的剧情背景，片段本身没有交代。混音是按测量调的：每句台词调到同一响度，成片再转写一遍，23 句都能认出来；没有人听过核对。</p>
+            </aside>
+
+            <div class="retro">
+              <div>
+                <h4 class="retro__h retro__h--good">做得好</h4>
+                <ul>
+                  <li>钩子是画面不是文字：一团白毛啄破泡泡糖，不需要知道剧情就好笑。</li>
+                  <li>结尾留了一个只有看剧才能回答的问题。</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="retro__h retro__h--next">下次改进</h4>
+                <ul>
+                  <li>合成的音效先把峰值归一再混：第一版的泡泡破裂声被削成了方波。</li>
+                  <li>配乐只在真有台词的镜头下压低，呼吸声不该把音乐压下去。</li>
+                </ul>
+              </div>
+            </div>
+
+            <figure class="sheet">
+              <button type="button" class="sheet__btn" data-lightbox
+                      data-src="projects/2026-11-29-01-tiankeng-baiying-cat-raised-eagle/thumbs/tiankeng_cat-raised-eagle_sheet.jpg"
+                      aria-label="放大逐帧预览">
+                <img src="projects/2026-11-29-01-tiankeng-baiying-cat-raised-eagle/thumbs/tiankeng_cat-raised-eagle_sheet.jpg"
+                     alt="逐帧预览：吹泡泡和啄破；倒带；油灯下的蛋、裂开的蛋壳、破壳的雏鸟；“几天后”的雪山；馒头旁的白毛团子、饭桌上的两个人、四舅爷；蹲在他头上的白团子、吃生肉、泡泡糖糊在嘴上；四舅爷站在窗前；白团子侧脸上的“海东青”；片尾的剧名" width="2160" height="1074" loading="lazy">
+              </button>
+              <figcaption>逐帧预览，每 3.2 秒一帧：钩子、倒带、蛋、破壳、几天后、白团子、当猫养、自由生长、泡泡糖、四舅爷、海东青、片尾</figcaption>
+            </figure>
+
+            <p class="links">
+              <a href="https://github.com/Anna-SAP/Fun-Videos-Anna/blob/main/projects/2026-11-29-01-tiankeng-baiying-cat-raised-eagle/README.md" target="_blank" rel="noopener">剪辑清单与复盘</a>
+              <a href="https://github.com/Anna-SAP/Fun-Videos-Anna/blob/main/projects/2026-11-29-01-tiankeng-baiying-cat-raised-eagle/scripts/edl.py" target="_blank" rel="noopener">剪辑表</a>
+              <a href="https://github.com/Anna-SAP/Fun-Videos-Anna/blob/main/projects/2026-11-29-01-tiankeng-baiying-cat-raised-eagle/scripts/audio.py" target="_blank" rel="noopener">混音</a>
+            </p>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1578,7 +1682,7 @@
   <footer class="footer">
     <div class="wrap footer__inner">
       <p class="footer__brand">Fun Videos · Anna</p>
-      <p class="footer__note">个人学习记录。部分成片含有第三方素材（访谈原声、官方 MV、剧集预告、歌曲原曲、其他创作者的作品），版权归原作者所有。</p>
+      <p class="footer__note">个人学习记录。部分成片含有第三方素材（访谈原声、官方 MV、剧集预告和片段、歌曲原曲、其他创作者的作品），版权归原作者所有。</p>
       <p class="footer__links">
         <a href="https://github.com/Anna-SAP/Fun-Videos-Anna" target="_blank" rel="noopener">GitHub 仓库</a>
         <a href="https://github.com/Anna-SAP/Fun-Videos-Anna/blob/main/docs/learning-log.md" target="_blank" rel="noopener">学习轨迹</a>
