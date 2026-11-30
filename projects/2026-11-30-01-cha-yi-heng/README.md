@@ -13,12 +13,12 @@
 
 | 预览 | 文件 | 时长 | 规格 | 大小 |
 |---|---|---|---|---|
-| <img src="thumbs/cha-yi-heng_poster.jpg" width="160"> | [`media/cha-yi-heng.mp4`](media/cha-yi-heng.mp4)（母版） | 4:05.3 | 1080×1920 · 30 fps · H.264 7.0 Mbps 两遍（-tune grain）· 音轨为原曲 MP3 流原样复制 | MASTER_MB MB |
-| | [`variants/share/cha-yi-heng_share.mp4`](variants/share/cha-yi-heng_share.mp4)（分享版） | 4:05.3 | 同上，1.6 Mbps，编码前轻降噪 | SHARE_MB MB |
+| <img src="thumbs/cha-yi-heng_poster.jpg" width="160"> | [`media/cha-yi-heng.mp4`](media/cha-yi-heng.mp4)（母版） | 4:05.3 | 1080×1920 · 30 fps · H.264 7.0 Mbps 两遍（-tune grain）· 音轨为原曲 MP3 流原样复制 | 220.5 MB |
+| | [`variants/share/cha-yi-heng_share.mp4`](variants/share/cha-yi-heng_share.mp4)（分享版） | 4:05.3 | 同上，1.6 Mbps，编码前轻降噪 | 55.0 MB |
 
 逐帧预览：[每 4 秒一帧](thumbs/cha-yi-heng_sheet.jpg) · [渲染前交的 24 帧拼图](thumbs/cha-yi-heng_preview.jpg) · [六个事件的前后各几帧](thumbs/cha-yi-heng_events.jpg)
 
-校验：QC_SUMMARY
+校验：`qc_audio.py`：两条成片的音频包 MD5 都与原曲一致（`dffed6fb…1427`），5.3 / 28.78 / 91.39 / 154.0 / 198.35 / 227.04 / 241.0 s 互相关偏移都是 0.00 ms；mp3 自带的 1105 个起始采样（0.023 s）在 mp4 里排在 t = 0 之前，有效音频从 0 开始，没有引入偏移。`qc_shots.py`（整片顺序解码，按帧号核对）：镜头表的 44 个切点全部落在预定的那一帧，43 个离拍点不到半帧（最大 0.49 帧），1 个是 244.533 的最后一刀，按任务书切在人声上，比第四拍早 3.5 帧。规格：1080×1920，30 fps，7359 帧 = 245.30 s（音频流 245.28 s），一条视频流、一条音频流。
 
 **一句话：** 歌里说，人是被记得才留在人间。所以画面常设两层：下面是她的册页，写上去的字不会消失；上面是系统的屏幕和那道门，屏幕上他那一行会被光标从右往左删掉。她写一遍，终端就得把那一行打回来一遍。朱丝栏就是 synthwave 的透视网格，从桌面一直画到地平线；地平线上不是太阳，是一道门。
 
