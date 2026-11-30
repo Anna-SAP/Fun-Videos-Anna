@@ -58,6 +58,8 @@ scripts/       这个作品用到的脚本（可选）
 | [别回答 · Coldwave](2026-11-25-02-bie-huida-coldwave/) | **成片** | `media/bie-huida-coldwave.mp4` | 4:24.4 | 1080×1920 | 236.1 MB | Claude |
 | | 分享版 | `variants/share/bie-huida-coldwave_share.mp4` | 4:24.4 | 1080×1920 | 57.3 MB | Claude |
 | [天坑鹰猎](2026-11-29-01-tiankeng-baiying-cat-raised-eagle/) | **成片** | `media/tiankeng_cat-raised-eagle.mp4` | 1:16.5 | 1080×1920 | 32.1 MB | Claude |
+| [差一横](2026-11-30-01-cha-yi-heng/) | **成片** | `media/cha-yi-heng.mp4` | 4:05.3 | 1080×1920 | 220.5 MB | Claude |
+| | 分享版 | `variants/share/cha-yi-heng_share.mp4` | 4:05.3 | 1080×1920 | 55.0 MB | Claude |
 
 The Moment 的三条原画质版（7.0 Mbps，各约 163 MB）留在本机，没有入库；入库的是从分镜文件单独编码的 1.6 Mbps 分享版。
 
