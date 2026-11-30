@@ -241,6 +241,18 @@ code {
 .player__cover:hover .player__btn { transform: scale(1.08); background: #fff; }
 .player.is-active .player__cover { opacity: 0; visibility: hidden; pointer-events: none; }
 
+/* A work that is a live web page rather than a video: the poster is a link that opens it */
+.player--link { display: block; color: inherit; text-decoration: none; }
+.player--link img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; transition: transform .6s var(--ease);
+}
+.player--link:hover img { transform: scale(1.025); }
+.player--link:hover .player__btn { transform: scale(1.08); background: #fff; }
+.player--link .player__cover { cursor: pointer; }
+.player--link:focus-visible { outline: none; }
+.player--link:focus-visible .player__cover { box-shadow: inset 0 0 0 3px var(--accent); border-radius: var(--radius-lg); }
+
 /* ---------- Segmented choices ---------- */
 
 .seg { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -503,6 +515,12 @@ code {
 /* A 9:16 work that would land alone in the wide 16:9 column starts the next row instead */
 @media (min-width: 1101px) {
   .work--row { grid-column-start: 1; }
+  /* A 16:9 work that follows one 9:16 work on a row takes the rest of the row, as tall as that 9:16 player:
+     the 9:16 column is 81 of the 499 units left after three gaps, and a 16:9 player of the same height is 256/81 as wide */
+  .work--wide.work--after1 {
+    grid-column: span 4; align-items: flex-start;
+    --pw: min(100%, calc(min((100% - 3 * clamp(14px, 1.8vw, 28px)) * 81 / 499, max(220px, (100svh - 250px) * 9 / 16)) * 256 / 81));
+  }
 }
 
 @media (max-width: 900px) {
