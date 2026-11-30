@@ -1,6 +1,6 @@
 # 作品索引
 
-目录命名：`YYYY-MM-DD-NN-slug`。按日期排序，`NN` 是当天的序号，`slug` 用小写英文。文档里互相引用时用短名：**贝叶斯**、**NEON**、**AI 意识**、**NEON ×3**、**NEON 双马尾**、**剑来 · 陈平安**、**The Moment**、**Hold Me Slowly**、**WinWin 混剪**、**Bring Jensen Back**、**Bring Jensen Back · LED 墙**、**Bring Jensen Back 2.0**、**门没开，灯没关 · melody1**、**Countdown 43**、**Jensen's Back**、**兜一圈**、**别回答 · Coldwave**、**天坑鹰猎**。
+目录命名：`YYYY-MM-DD-NN-slug`。按日期排序，`NN` 是当天的序号，`slug` 用小写英文。文档里互相引用时用短名：**贝叶斯**、**NEON**、**AI 意识**、**NEON ×3**、**NEON 双马尾**、**剑来 · 陈平安**、**The Moment**、**Hold Me Slowly**、**WinWin 混剪**、**Bring Jensen Back**、**Bring Jensen Back · LED 墙**、**Bring Jensen Back 2.0**、**门没开，灯没关 · melody1**、**Countdown 43**、**Jensen's Back**、**兜一圈**、**别回答 · Coldwave**、**天坑鹰猎**、**差一横**、**城市慢跑**。
 
 每个作品目录的结构都一样：
 
@@ -60,6 +60,7 @@ scripts/       这个作品用到的脚本（可选）
 | [天坑鹰猎](2026-11-29-01-tiankeng-baiying-cat-raised-eagle/) | **成片** | `media/tiankeng_cat-raised-eagle.mp4` | 1:16.5 | 1080×1920 | 32.1 MB | Claude |
 | [差一横](2026-11-30-01-cha-yi-heng/) | **成片** | `media/cha-yi-heng.mp4` | 4:05.3 | 1080×1920 | 220.5 MB | Claude |
 | | 分享版 | `variants/share/cha-yi-heng_share.mp4` | 4:05.3 | 1080×1920 | 55.0 MB | Claude |
+| [城市慢跑](2026-11-30-02-city-jog-infinite/) | **成品**（浏览器程序，不是视频） | `city-jog.html` | 无限 | 铺满窗口，实时渲染 | 0.24 MB | Claude（WebGL2 + WebAudio） |
 
 The Moment 的三条原画质版（7.0 Mbps，各约 163 MB）留在本机，没有入库；入库的是从分镜文件单独编码的 1.6 Mbps 分享版。
 
