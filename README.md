@@ -25,6 +25,7 @@
 <td align="center"><a href="projects/2026-11-25-02-bie-huida-coldwave/"><img src="projects/2026-11-25-02-bie-huida-coldwave/thumbs/bie-huida-coldwave_poster.jpg" width="150"></a><br><sub>别回答 · Coldwave 歌词 MV</sub></td>
 <td align="center"><a href="projects/2026-11-29-01-tiankeng-baiying-cat-raised-eagle/"><img src="projects/2026-11-29-01-tiankeng-baiying-cat-raised-eagle/thumbs/tiankeng_cat-raised-eagle_poster.jpg" width="150"></a><br><sub>天坑鹰猎 · 把鹰当猫养</sub></td>
 <td align="center"><a href="projects/2026-11-30-01-cha-yi-heng/"><img src="projects/2026-11-30-01-cha-yi-heng/thumbs/cha-yi-heng_poster.jpg" width="150"></a><br><sub>差一横 · 屏幕删一行，她写一行</sub></td>
+<td align="center"><a href="projects/2026-11-30-02-city-jog-infinite/"><img src="projects/2026-11-30-02-city-jog-infinite/thumbs/city-jog_poster.jpg" width="150"></a><br><sub>城市慢跑 · 无限流（浏览器里实时生成）</sub></td>
 </tr>
 </table>
 
@@ -51,6 +52,7 @@
 | 2026-11-25 | [别回答 · Coldwave 版：被照到就是暴露](projects/2026-11-25-02-bie-huida-coldwave/) | 《别回答》冷浪版（4:24）的歌词 MV，按 lyric-mv Skill 的完整流程，设计由用户写定、切点由测量决定。量到速度从 111 漂到 114.5 BPM、第 65 小节只有两拍、Bridge 伴奏抽空 14.37 s（在行 1–3 下面而不是设计以为的行 6 之后）、"心一停"那句鼓机正好停一小节、尾奏脉冲周期 4.19 s。主歌的字是探照灯透过镂空字模、按景深投到场景上的光；副歌泛光过曝，字是唯一的影子；GAP 里全片静止，乐队回来时白光压下、显影成一张蓝晒相纸 | gpt-image-2 关键帧（26 + 重做 6，$1.31）+ Depth Anything V2 | Claude |
 | 2026-11-29 | [天坑鹰猎：把鹰当猫养](projects/2026-11-29-01-tiankeng-baiying-cat-raised-eagle/) | 《天坑鹰猎》第 9 集的 3:18 片段剪成 76 秒的竖屏推广短视频。把最好笑的一幕（白毛团子啄破最后一个泡泡糖）提到开头，倒带回那颗蛋，结尾才揭开它是海东青，落在剧名上。原片的配乐用人声分离去掉，换成两首俏皮的曲子，剪辑点让给曲子的两次停顿；原片硬字幕逐帧修补掉后重排成大字；花字、音效和贯穿全片的「养鹰档案」都由程序画 | —（第三方素材） | Claude |
 | 2026-11-30 | [差一横：屏幕删一行，她写一行](projects/2026-11-30-01-cha-yi-heng/) | 《差一横》（Dark synthwave ballad，4:05，92 BPM）的 9:16 MV。任务书带着作者自己量的全套音频实测，这次只复核：拍点网格一致，对着人声频谱改了 10 处句首，四处“待确认”各给出结论。画面常设两层：下面是她的册页，字按真实笔顺逐笔写进朱丝栏的竖格，写上去就不消失；上面是终端和门，屏幕上他那一行被光标从右往左删掉。朱丝栏就是透视网格，每个底鼓向镜头走一格；高频被滤掉的段落隔一层磨砂玻璃；两个长音各是拖满全音的一笔；最后一拍没有来，硬切黑，一个朱砂红的字 | gpt-image-2 / 1.5 静帧 20 张（$1.15）+ 程序绘制（Skia、笔顺数据、点阵字） | Claude |
+| 2026-11-30 | [城市慢跑 · 无限流：跑不完的城市](projects/2026-11-30-02-city-jog-infinite/) | 第一个不是视频文件的作品：一个可以直接在浏览器里打开的 HTML（240 KB），第一人称慢跑穿过一座不断生成的“泛化”大都市，画面（WebGL2）和音乐（WebAudio）都在运行时现场生成，不循环、不结束。六种街区气质（港风、东京味、海派、纽约感、首尔风、曼谷夜），每段街走到丁字路口拐进新的一段；一天压缩成约 12 分钟，夜里路面有霓虹倒影，偶尔下雨。音乐 168 BPM，正好是步频：一拍一步，半速律动和 DnB 交替。主角是扎单马尾的姑娘：看得到她摆动的手、腕上的表和发圈，地上是她甩着马尾的影子 | —（全部程序生成） | Claude |
 
 科普片的工作模式基本固定为：**Gemini Notebook 生成解说骨架 → Claude 插入一手证据、核对事实、合成成片**。最新一支 MV 换了做法：**先把歌量清楚 → AI 关键帧 → 景深视差运镜和程序画的雨**。完整清单（每条视频的规格、大小、角色）见 [projects/README.md](projects/README.md)。
 
