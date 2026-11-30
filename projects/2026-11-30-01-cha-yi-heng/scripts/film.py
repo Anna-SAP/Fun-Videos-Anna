@@ -1005,7 +1005,7 @@ def seg_last_stroke(t, f):
     lay = layer(W, H, 16)
     hz.draw(lay.c, '正', x, y, size, seed=9 * 13 + 4, style='line', weight=1.15, upto=4, amt=1.2)
     wd.chalk_onto(img, lay, seed=4)
-    fq = smooth((t - B(88)) / 1.25)
+    fq = smooth((t - B(88)) / (2 * BEAT))          # the stroke lands on beat 3 of the bar
     lay = layer(W, H, 16)
     hz.draw(lay.c, '正', x, y, size, seed=9 * 13 + 4, style='line', weight=1.15, hold=(4, fq), amt=1.2)
     lay2 = layer(W, H, 17)
@@ -1016,9 +1016,9 @@ def seg_last_stroke(t, f):
     g = hz.glyph('正')
     u = (g.t0[4] + (g.t1[4] - g.t0[4]) * (0.2 + 0.8 * fq)) * 0.9999
     px, py, _ = hz.tip_xy('正', x, y, size, 9 * 13 + 4, u, 1.2)
-    out = smooth((t - B(88) - 1.5) / 0.9)
+    out = smooth((t - B(88, 3) - 0.25) / 0.9)
     draw_hand(img, px + out * 120, py + out * 500, True, yoff=0, name='H4', scale=1.25, flip=False, rot=-42.0, t=t)
-    done = 1.0 + 0.5 * math.exp(-max(0, t - B(88) - 1.25) * 3) * (t > B(88) + 1.25)
+    done = 1.0 + 0.5 * math.exp(-max(0, t - B(88, 3)) * 3) * (round(t * FPS) >= round(B(88, 3) * FPS))
     return img * done, dict(glow=1.2)
 
 
