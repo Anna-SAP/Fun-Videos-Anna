@@ -9,7 +9,8 @@ BEAT = 60.0 / BPM
 BAR = 4 * BEAT
 T1 = 0.085
 DUR = 245.28
-NFRAMES = round(DUR * FPS)      # 7358
+import math
+NFRAMES = math.ceil(DUR * FPS)   # 7359: the picture covers the whole audio stream
 
 
 def B(bar, beat=1.0):
