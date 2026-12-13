@@ -150,6 +150,8 @@ code {
   margin: 14px 0 14px;
 }
 .hero__lede { color: var(--ink-2); font-size: 15px; line-height: 1.8; }
+.hero__lede + .hero__lede { margin-top: 12px; }
+.hero__lede a { color: var(--accent-ink); font-weight: 600; text-underline-offset: 4px; }
 .hero__more {
   display: inline-block; margin-top: 22px; font-size: 14px; font-weight: 600;
   text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 2px;
@@ -515,11 +517,11 @@ code {
 /* A 9:16 work that would land alone in the wide 16:9 column starts the next row instead */
 @media (min-width: 1101px) {
   .work--row { grid-column-start: 1; }
-  /* A 16:9 work that follows one 9:16 work on a row takes the rest of the row, as tall as that 9:16 player:
-     the 9:16 column is 81 of the 499 units left after three gaps, and a 16:9 player of the same height is 256/81 as wide */
-  .work--wide.work--after1 {
-    grid-column: span 4; align-items: flex-start;
-    --pw: min(100%, calc(min((100% - 3 * clamp(14px, 1.8vw, 28px)) * 81 / 499, max(220px, (100svh - 250px) * 9 / 16)) * 256 / 81));
+  /* Between a portrait and a landscape player, use the middle three columns.
+     Match the 256fr final column, excluding the two internal gaps. */
+  .work--wide.work--middle {
+    grid-column: span 3;
+    --pw: min(100%, calc((100% - 2 * clamp(14px, 1.8vw, 28px)) * 256 / 243));
   }
 }
 
@@ -567,6 +569,17 @@ code {
   .lightbox__close { top: 8px; right: 8px; }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 450px) {
+  .topbar__inner { gap: 6px; }
+  .nav a { padding-inline: 5px; }
+  .nav .nav__gh { margin-left: 0; padding-inline: 8px; }
+}
+
+@media (max-width: 410px) {
   .brand__by { display: none; }
+}
+
+@media (max-width: 350px) {
+  .nav .nav__gh span { display: none; }
+  .nav a { font-size: 13px; }
 }

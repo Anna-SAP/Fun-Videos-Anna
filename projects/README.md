@@ -1,6 +1,6 @@
 # 作品索引
 
-目录命名：`YYYY-MM-DD-NN-slug`。按日期排序，`NN` 是当天的序号，`slug` 用小写英文。文档里互相引用时用短名：**贝叶斯**、**NEON**、**AI 意识**、**NEON ×3**、**NEON 双马尾**、**剑来 · 陈平安**、**The Moment**、**Hold Me Slowly**、**WinWin 混剪**、**Bring Jensen Back**、**Bring Jensen Back · LED 墙**、**Bring Jensen Back 2.0**、**门没开，灯没关 · melody1**、**Countdown 43**、**Jensen's Back**、**兜一圈**、**别回答 · Coldwave**、**天坑鹰猎**、**差一横**、**城市慢跑**。
+目录命名：`YYYY-MM-DD-NN-slug`。按日期排序，`NN` 是当天的序号，`slug` 用小写英文。文档里互相引用时用短名：**贝叶斯**、**NEON**、**AI 意识**、**NEON ×3**、**NEON 双马尾**、**剑来 · 陈平安**、**The Moment**、**Hold Me Slowly**、**WinWin 混剪**、**Bring Jensen Back**、**Bring Jensen Back · LED 墙**、**Bring Jensen Back 2.0**、**门没开，灯没关 · melody1**、**Countdown 43**、**Jensen's Back**、**兜一圈**、**别回答 · Coldwave**、**天坑鹰猎**、**差一横**、**城市慢跑**、**上岸短评**。
 
 每个作品目录的结构都一样：
 
@@ -61,6 +61,7 @@ scripts/       这个作品用到的脚本（可选）
 | [差一横](2026-11-30-01-cha-yi-heng/) | **成片** | `media/cha-yi-heng.mp4` | 4:05.3 | 1080×1920 | 220.5 MB | Claude |
 | | 分享版 | `variants/share/cha-yi-heng_share.mp4` | 4:05.3 | 1080×1920 | 55.0 MB | Claude |
 | [城市慢跑](2026-11-30-02-city-jog-infinite/) | **成品**（浏览器程序，不是视频） | `city-jog.html` | 无限 | 铺满窗口，实时渲染 | 0.24 MB | Claude（WebGL2 + WebAudio） |
+| [上岸短评](2026-12-13-01-shang-an/) | **成片** | `media/shang-an.mp4` | 5:00.0 | 1280×720 | 55.9 MB | Codex |
 
 The Moment 的三条原画质版（7.0 Mbps，各约 163 MB）留在本机，没有入库；入库的是从分镜文件单独编码的 1.6 Mbps 分享版。
 
@@ -95,11 +96,14 @@ Jensen's Back  用户的歌和歌词文件（不入库）─ CTC 强制对齐四
 AI 意识  Gemini Notebook 方案三 ─┐
          Gemini Notebook 方案四 ─┴─ Clipchamp ─→《AI有意识吗》─┐
          JRE #2541 访谈整集（第三方，不入库）────────────────┴─→ 访谈实证版（5:41）
+
+上岸短评  BBC News 中文《上岸》（第三方，原片不入库）+ 合成旁白、配乐 → 两毛钱与两张面具（5:00）
 ```
 
 ## 按标签查找
 
 - **证据插入式剪辑**：贝叶斯、AI 意识
+- **纪录片短评** · 上岸短评（全片音轨转写、逐秒抽帧与片内字幕交叉核对，画面标注原片时间）
 - **Gemini Notebook 骨架**：贝叶斯、AI 意识
 - **对齐 / 同步**：NEON、NEON ×3（三路闭环 + 拍点网格）、AI 意识（素材拼接分析、分段校准）、NEON 双马尾（AI 编辑后的画面逐帧对齐原片）、The Moment（成片音轨对原曲互相关，查出 59.5 ms 的错位）
 - **AI 视频生成 / 编辑**：NEON 双马尾（Kling 4.0 Video Edit 改发型，参考图，补回字样和签名）
