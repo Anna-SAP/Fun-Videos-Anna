@@ -6,7 +6,8 @@
 The per-frame detector (seg_persons.py) clips each person's mask at its bounding box, so where the two stand close
 both masks claim the same pixels. Here every shot is tracked instead: at the frame where the detector separates
 the two best, each person is given to the tracker as a box; the tracker then follows both through the shot,
-forwards and backwards from that frame, and keeps the two masks from overlapping.
+forwards and backwards from that frame, and keeps the two masks from overlapping. Stray specks and pinholes
+of the tracked masks are tidied away afterwards (vlib.clean_pair).
 
 ROLES_IN holds woman/man[/band] per frame of VIDEO (frame 0 of the arrays = frame --first of the film numbering
 used by segments.SHOTS).  Frames outside the processed shots are copied from ROLES_IN unchanged.
@@ -25,7 +26,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from segments import SHOTS  # noqa: E402
-from vlib import H, W, pack, read_yuv, unpack  # noqa: E402
+from vlib import H, W, clean_pair, pack, read_yuv, unpack  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument('video')
@@ -39,6 +40,7 @@ ap.add_argument('--model', default='sam2.1_b.pt')
 ap.add_argument('--imgsz', type=int, default=1024)
 ap.add_argument('--mem', type=int, default=3, help='earlier frames the tracker looks back over (stock: 6)')
 ap.add_argument('--start', default='', help='force start frames, e.g. S12=1650,S5=1070 (film frame numbers)')
+ap.add_argument('--no-clean', action='store_true', help='keep stray specks and pinholes of the tracked masks')
 a = ap.parse_args()
 
 from ultralytics.models.sam import SAM2VideoPredictor  # noqa: E402
@@ -160,10 +162,15 @@ for name, k0, k1 in todo:
             for j, w in enumerate(who):
                 res[w][k - k0] = tr[i, j]
     both = np.zeros(len(idx), int)
+    tidied = 0
     for i, k in enumerate(idx):
         wmask = res['woman'][i] if 'woman' in res else np.zeros((H, W), bool)
         mmask = res['man'][i] if 'man' in res else np.zeros((H, W), bool)
         both[i] = int((wmask & mmask).sum())
+        if not a.no_clean:                 # stray specks dropped, pinholes filled (vlib.clean_pair)
+            w2, m2 = clean_pair(wmask, mmask)
+            tidied += int((w2 != wmask).sum() + (m2 != mmask).sum())
+            wmask, mmask = w2, m2
         if 'woman' in res:
             Wm[k] = pack(wmask[None])[0]
         if 'man' in res:
@@ -171,7 +178,7 @@ for name, k0, k1 in todo:
     rep = {'shot': name, 'video_frames': [int(k0), int(k1)], 'start_frame': int(ks), 'who': who, 'boxes': boxes,
            'frames_without_woman': int(sum(area(Wm[k]) == 0 for k in idx)) if 'woman' in res else None,
            'frames_without_man': int(sum(area(Mm[k]) == 0 for k in idx)) if 'man' in res else None,
-           'max_shared_px': int(both.max()), 'seconds': round(time.time() - t0, 1),
+           'max_shared_px': int(both.max()), 'tidied_px': tidied, 'seconds': round(time.time() - t0, 1),
            's_per_frame': round((time.time() - t0) / len(idx), 2)}
     report.append(rep)
     print(json.dumps(rep), flush=True)

@@ -133,3 +133,36 @@ def soft_edge(mask, full=3.0, feather=6.0):
     dist = cv2.distanceTransform((~mask).astype(np.uint8), cv2.DIST_L2, 5)
     t = np.clip(1.0 - (dist - full) / feather, 0.0, 1.0)
     return (t * t * (3.0 - 2.0 * t)).astype(np.float32)
+
+
+def _tidy(m, min_px, frac):
+    """Drop islands and fill enclosed holes smaller than max(min_px, frac * largest piece)."""
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m.astype(np.uint8), 8)
+    if n <= 1:
+        return m.copy(), 0
+    lim = max(min_px, frac * int(st[1:, cv2.CC_STAT_AREA].max()))
+    keep = np.zeros(n, bool)
+    keep[1:] = st[1:, cv2.CC_STAT_AREA] >= lim
+    out = keep[lab]
+    n2, lab2, st2, _ = cv2.connectedComponentsWithStats((~out).astype(np.uint8), 4)
+    h, w = m.shape
+    fill = np.zeros(n2, bool)
+    for k in range(1, n2):
+        x, y, bw, bh, a = st2[k]
+        fill[k] = a < lim and x > 0 and y > 0 and x + bw < w and y + bh < h
+    out = out | fill[lab2]
+    return out, lim
+
+
+def clean_pair(woman, man, min_px=200, frac=0.004):
+    """Tidy two tracked masks of one frame: no stray specks, no pinholes, no shared pixels.
+
+    A speck of "man" inside the woman would leave a dot of the original woman in the finished frame, and a
+    speck of "woman" inside the man would paste a dot of generated picture onto him. Pieces smaller than
+    max(min_px, frac of that person's largest piece) are dropped, enclosed holes of that size are filled; a
+    filled hole of the woman wins over the man (it was a speck of his mask), the rest of the man wins over her.
+    """
+    m2, _ = _tidy(man, min_px, frac)
+    w2, _ = _tidy(woman & ~m2, min_px, frac)
+    m2 = m2 & ~w2
+    return w2, m2

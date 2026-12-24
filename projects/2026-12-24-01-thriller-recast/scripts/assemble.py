@@ -39,19 +39,29 @@ missing = [s[0] for s in SEGMENTS if s not in have]
 if missing and not a.allow_missing:
     sys.exit(f'missing composites: {missing}')
 first_of = {s[0]: s[1] for s in SEGMENTS}
+# the frames each composite really covers (a clip that runs late does not reach its last source frames)
+valid = {}
+for name, first, last, pad in have:
+    try:
+        valid[name] = tuple(json.load(open(f'{a.comp}/{name}.json')).get('valid', [first, last]))
+    except FileNotFoundError:
+        valid[name] = (first, last)
 
 # which segment supplies each source frame, and the dissolves ---------------------------------------------
 owner = [None] * SRC_FRAMES
 for name, first, last, pad in have:
-    for n in range(first, last + 1):
+    for n in range(valid[name][0], valid[name][1] + 1):
         if owner[n] is None and n not in BLENDS:
             owner[n] = name
 fades = {}
 log = {'missing': missing, 'fades': [], 'mixed_frames': []}
 L = a.fade
-for (na, fa, la, _), (nb, fb, lb, _) in zip(have, have[1:]):
-    if fb > la:
+for (na, fa, la_, _), (nb, fb_, lb, _) in zip(have, have[1:]):
+    la, fb = min(la_, valid[na][1]), max(fb_, valid[nb][0])
+    if fb_ > la_:
         continue
+    if la - fb < L + 6:
+        sys.exit(f'{na}/{nb}: only frames {fb}..{la} are covered by both, too few for a dissolve')
     A = read_yuv(f'{a.comp}/{na}.mkv')[0]
     B = read_yuv(f'{a.comp}/{nb}.mkv')[0]
     Aa = read_yuv(f'{a.comp}/{na}.alpha.mkv')[0]
@@ -154,6 +164,9 @@ for n in range(lo, hi + 1):
         plain += 1
     out.write(*planes)
 total = out.close()
-log.update({'frames': total, 'source_frames_with_only_watermarks_removed': plain})
+uncovered = [n for name, first, last, pad in have for n in range(first, last + 1)
+             if owner[n] is None and n not in BLENDS and lo <= n <= hi]
+log.update({'frames': total, 'source_frames_with_only_watermarks_removed': plain,
+            'frames_inside_a_segment_without_generated_picture': uncovered})
 json.dump(log, open(os.path.splitext(a.out)[0] + '.assemble.json', 'w'), indent=1)
 print(json.dumps(log))

@@ -9,11 +9,14 @@ carried through as the decoder's own YUV samples. Steps:
 
   1. time    find the constant frame lag of the generated clip (it is 24 fps with one source frame per frame)
   2. place   per frame, an affine fit of the generated frame onto the source frame (ECC on everything that
-             is not the woman / text), smoothed inside each shot
+             is not the woman / text), smoothed inside each shot; a shot with nothing to fit on (a close-up
+             in front of fog) takes the fixed placement of the neighbouring shot
   3. colour  per frame gain+offset per channel onto the source, smoothed inside each shot, then a clamped
              low-frequency residual so the pasted region meets its surroundings
-  4. mask    woman in the source OR woman in the generated frame, grown over neighbouring pixels the model
-             changed (never into the inside of the man), soft edge; plus the subtitle boxes
+  4. mask    woman in the source OR woman in the generated frame, with a margin (3..16 px, wider in
+             close-ups), grown over neighbouring pixels the model changed, soft edge; the man's own pixels
+             (what the source shows of him and the new woman does not cover) are excluded: the replacement
+             fades out within 3 px of his outline; plus the subtitle boxes
   5. mark    the two static watermarks are inpainted from their surroundings
   6. write   lossless YUV 4:2:0 frames, one per source frame, plus the alpha used
 
@@ -208,6 +211,13 @@ def main():
     if a.lag is not None:
         lag = a.lag
     kof = [int(np.clip(i + lag, 0, ng - 1)) for i in range(n)]
+    # source frames the generated clip does not reach (its end, when the clip runs late and has no padding
+    # left): nothing is composited there; assemble.py takes these frames from the neighbouring segment
+    nogen = [not (0 <= i + lag <= ng - 1) for i in range(n)]
+    skip = [x or y for x, y in zip(skip, nogen)]
+    reach = [first + i for i in range(n) if not nogen[i]]
+    if any(nogen):
+        print(f'  no generated frame for source frames {[first + i for i in range(n) if nogen[i]]}', flush=True)
     print(f'{name}: {n} source frames, {ng} generated ({gi["width"]}x{gi["height"]} @ {gi["fps"]:.3f}), '
           f'lag {lag}  scores {scores}  per-second {win}', flush=True)
 
@@ -247,8 +257,16 @@ def main():
     real_ = np.array([not x for x in skip])
     strong, weak = [], []
     for s, e in shots:
-        idx = np.arange(s - first, e - first + 1)
-        idx = idx[real_[idx]]
+        allidx = np.arange(s - first, e - first + 1)
+        idx = allidx[real_[allidx]]
+        if len(idx) == 0:
+            continue
+        if len(idx) < len(allidx):       # frames without a generated picture: carry the nearest placement
+            gap = allidx[~real_[allidx]]
+            near = idx[np.abs(idx[None, :] - gap[:, None]).argmin(1)]
+            warps[gap] = warps[near]
+            ccs[gap] = ccs[near]
+            support[gap] = support[near]
         ok = (ccs[idx] > max(0.3, 0.6 * float(np.median(ccs[idx])))) & (support[idx] >= a.support)
         if ok.sum() >= max(6, 0.3 * len(idx)):
             strong.append((s, e))
@@ -329,18 +347,24 @@ def main():
         if skip[i]:
             out_v.write(Yo[i], Uo[i], Vo[i])
             out_a.write(np.zeros((H, W), np.uint8), half_grey, half_grey)
-            stats.append({'frame': first + i, 'mixed_transition_frame': True})
+            stats.append({'frame': first + i, 'no_generated_frame': True} if nogen[i] else
+                         {'frame': first + i, 'mixed_transition_frame': True})
             continue
         o = yuv2bgr(Yo[i], Uo[i], Vo[i])
         g = aligned(i, k) * cols[i][:, 0] + cols[i][:, 1]
         g = np.clip(g + lowfreq_residual(o, g, trust[i]), 0, 255)
         wg = warp_mask(unpack(Wg_all[k]), i)
-        core = Wo[i] | wg
+        core0 = Wo[i] | wg
+        # the man's own pixels: what the source shows of him and the new woman does not cover. They stay source.
+        man_keep = Mo[i] & ~Wo[i] & ~(cv2.dilate(wg.astype(np.uint8), ellipse(5)) > 0) & ~Bo[i]
+        # a margin around her, wider in close-ups: loose hair and soft edges of the original must not survive
+        r = int(np.clip(round(0.03 * np.sqrt(max(int(core0.sum()), 1))), 3, 16))
+        core = (cv2.dilate(core0.astype(np.uint8), ellipse(2 * r + 1)) > 0) & ~man_keep
         grown = core
         if not a.no_grow and (core.any() or Bo[i].any()):
             diff = cv2.GaussianBlur(np.abs(o - g).max(2), (0, 0), 1.5)
             band = (cv2.dilate(core.astype(np.uint8), ellipse(61)) > 0) | Bo[i]
-            inside_man = (cv2.erode(Mo[i].astype(np.uint8), ellipse(9)) > 0) & ~Bo[i]
+            inside_man = cv2.erode(man_keep.astype(np.uint8), ellipse(7)) > 0
             cand = (diff > a.diff) & band & ~inside_man
             if hulls[i] is not None:
                 cand &= ~hulls[i]
@@ -353,6 +377,9 @@ def main():
             grown = keep[labels]
             grown = cv2.morphologyEx(grown.astype(np.uint8), cv2.MORPH_CLOSE, ellipse(7)) > 0
         alpha = soft_edge(grown, 4.0, 6.0) if grown.any() else np.zeros((H, W), np.float32)
+        if man_keep.any():  # fade the replacement out over the first 3 px inside the man, not 10 px into him
+            tk = np.clip(cv2.distanceTransform(man_keep.astype(np.uint8), cv2.DIST_L2, 5) / 3.0, 0.0, 1.0)
+            alpha *= 1.0 - tk * tk * (3.0 - 2.0 * tk)
         if hulls[i] is not None:
             alpha = np.maximum(alpha, soft_edge(hulls[i], 2.0, 5.0))
         a8 = np.clip(np.rint(alpha * 255), 0, 255).astype(np.uint8)
@@ -366,6 +393,7 @@ def main():
         stats.append({'frame': first + i, 'gen': int(k), 'cc': round(float(ccs[i]), 4),
                       'resid': round(float(resid[i]), 3), 'alpha': round(float(alpha.mean()), 5),
                       'core': int(core.sum()), 'grown': int(grown.sum()), 'support': int(support[i]),
+                      'margin': r, 'man_kept': int(man_keep.sum()),
                       'warp': [round(float(v), 5) for v in warps[i].ravel()],
                       'col': [round(float(v), 4) for v in cols[i].ravel()]})
         if i % max(1, n // 8) == 0 and len(sheet) < 8:
@@ -380,7 +408,8 @@ def main():
     assert out_v.close() == n and out_a.close() == n
     cv2.imwrite(f'{a.out}/{name}.sheet.jpg', np.vstack(sheet), [cv2.IMWRITE_JPEG_QUALITY, 88])
     json.dump({'name': name, 'first': first, 'last': last, 'lag': lag, 'lag_scores': scores, 'lag_windows': win,
-               'gen_frames': ng, 'held': held, 'fixed_placement': placement, 'frames': stats}, open(f'{a.out}/{name}.json', 'w'))
+               'gen_frames': ng, 'held': held, 'fixed_placement': placement, 'valid': [reach[0], reach[-1]],
+               'frames': stats}, open(f'{a.out}/{name}.json', 'w'))
     real = [s for s in stats if 'cc' in s]
     cc_ = np.array([s['cc'] for s in real])
     print(f'{name}: done. cc median {np.median(cc_):.3f} min {cc_.min():.3f}; residual median '
