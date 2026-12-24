@@ -14,6 +14,8 @@
 | Figma Weave（Claude 的 Figma 连接器自带 `weave_*` 工具） | 认的是**连接器登录的那个 Figma 账号**，要先在 Weave 的个人设置里关联同一个账号。**免费版不能用任何视频模型**；Starter $24/月，1,500 credits |
 | Higgsfield / Kling / Runway 网页版 | 可以手动生成，Claude 负责剪辑和对齐 |
 
+**动手前先探一下通道（2026-12 补充）：** 套餐会变。切段、做参考图之前，先拿任意一个公开的示例视频链接，对要用的视频模型做一次只报价的调用（`weave_run_model` 不带 `acknowledgedCost`，不扣费）。账号在免费档时，视频模型都会直接返回 `This is a video model. Video models are only available on paid plans.`，图片模型照常报价。`whoami` 显示的是 Figma 团队的档位，判断不了 Weave 能不能跑视频，以这次探测为准。
+
 Weave 上的视频编辑模型（标价，按默认时长估算，实际以运行前的报价为准）：
 
 | 模型 | 标价 | 输入 | 备注 |
@@ -39,6 +41,8 @@ curl -s -X POST "<submitUrl>" -H "Authorization: Bearer <token>" \
 - 令牌放在**请求头**里。放在表单字段里会返回 401 “Upload token is invalid”。
 - 令牌几分钟就过期，每次上传前都重新要一个。
 - 返回的整个对象原样传给模型的视频 / 图片输入。
+
+**2026-12 补充：** 在云端会话里（网页端、桌面端），`weave_upload_asset` 现在直接给用户弹出选择文件的窗口，返回的是"等用户选文件，不要用 curl"，不再给 `submitUrl` 和 `token`。所以上传要用户在页面前操作，文件也得先在用户自己的电脑上（先把切好的分段发给用户，再请用户在窗口里选）。工具说明里写着模型的视频输入也接受一个 https 链接，这条路的实际抓取还没有验证过（见 [Thriller 换人](../projects/2026-12-24-01-thriller-recast/)）。
 
 ## 准备片段
 
