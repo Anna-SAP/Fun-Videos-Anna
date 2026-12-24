@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from vlib import read_yuv, yuv2bgr, unpack
 video, roles, out = sys.argv[1:4]
 frames = [int(x) for x in sys.argv[4:]]
-r = np.load(roles)
+r = dict(np.load(roles))            # read once: indexing the archive decompresses the whole array
 tiles = []
 a, b = min(frames), max(frames)
 Y, U, V = read_yuv(video, a, b)

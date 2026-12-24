@@ -2,6 +2,7 @@
 """Refine the two people's masks by tracking each of them through every shot (SAM 2 video predictor).
 
   seg_sam2.py VIDEO ROLES_IN.npz ROLES_OUT.npz [--first F] [--shots S5,S12 | --range A-B] [--model sam2.1_b.pt]
+              [--cut S12=1581] [--start S12b=1650]
 
 The per-frame detector (seg_persons.py) clips each person's mask at its bounding box, so where the two stand close
 both masks claim the same pixels. Here every shot is tracked instead: at the frame where the detector separates
@@ -25,7 +26,7 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from segments import SHOTS  # noqa: E402
+from segments import SHOTS, TRACK_CUTS  # noqa: E402
 from vlib import H, W, clean_pair, pack, read_yuv, unpack  # noqa: E402
 
 ap = argparse.ArgumentParser()
@@ -41,6 +42,10 @@ ap.add_argument('--imgsz', type=int, default=1024)
 ap.add_argument('--mem', type=int, default=3, help='earlier frames the tracker looks back over (stock: 6)')
 ap.add_argument('--start', default='', help='force start frames, e.g. S12=1650,S5=1070 (film frame numbers)')
 ap.add_argument('--no-clean', action='store_true', help='keep stray specks and pinholes of the tracked masks')
+ap.add_argument('--cut', default='', help='(default: segments.TRACK_CUTS) track a shot in two parts, e.g. S12=1581: frames up to 1580 and frames '
+                'from 1581 on are tracked separately, each from its own start frame. For a shot in which one '
+                'person is hidden almost completely for a moment: the tracker follows somebody into such a '
+                'moment much better than out of it, so each side is tracked towards it')
 a = ap.parse_args()
 
 from ultralytics.models.sam import SAM2VideoPredictor  # noqa: E402
@@ -66,6 +71,8 @@ Wm, Mm = rin['woman'].copy(), rin['man'].copy()
 nfr = len(Wm)
 band = rin['band'] if 'band' in rin else np.zeros_like(Wm)
 forced = dict((k, int(v)) for k, v in (x.split('=') for x in a.start.split(',') if x))
+cuts = dict(TRACK_CUTS)
+cuts.update((k, int(v)) for k, v in (x.split('=') for x in a.cut.split(',') if x))
 
 
 def area(p):
@@ -126,6 +133,12 @@ for name, s, e, _ in SHOTS:
     k0, k1 = max(k0, 0), min(k1, nfr - 1)
     if k1 - k0 < 2:
         continue
+    if name in cuts:
+        kc = cuts[name] - a.first + a.lag
+        if k0 + 2 < kc <= k1 - 2:
+            todo.append((name + 'a', k0, kc - 1))
+            todo.append((name + 'b', kc, k1))
+            continue
     todo.append((name, k0, k1))
 
 report = []

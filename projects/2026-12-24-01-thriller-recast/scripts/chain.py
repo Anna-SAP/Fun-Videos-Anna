@@ -17,7 +17,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from segments import SEGMENTS  # noqa: E402
 from vlib import ROOT  # noqa: E402
 
-COMP = f'{ROOT}/work/comp'
+COMP = os.environ.get('COMP_DIR') or f'{ROOT}/work/comp'
+COMP = COMP if os.path.isabs(COMP) else f'{ROOT}/{COMP}'
 
 
 def plan():
@@ -38,8 +39,8 @@ def export(name):
         frame = min(frame, valid[1])                  # a clip that runs late does not reach its last frames
     except (FileNotFoundError, KeyError):
         pass
-    os.makedirs(f'{ROOT}/work/chain', exist_ok=True)
-    out = f'{ROOT}/work/chain/{name}_link.png'
+    os.makedirs(f'{os.path.dirname(COMP)}/chain', exist_ok=True)
+    out = f'{os.path.dirname(COMP)}/chain/{name}_link.png'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf',
                     f"select='eq(n\\,{frame - first})',scale=in_color_matrix=bt709:in_range=tv:out_range=pc",
                     '-fps_mode', 'passthrough', '-frames:v', '1', '-pix_fmt', 'rgb24', out], check=True)

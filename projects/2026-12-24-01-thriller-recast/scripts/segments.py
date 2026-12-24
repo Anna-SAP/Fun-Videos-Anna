@@ -77,3 +77,8 @@ if __name__ == '__main__':
         tot += n // GEN_FPS
         print(f'{s[0]}  src {s[1]:4d}..{s[2]:4d}  +{s[3]:2d} pad  = {n:3d} f = {n // GEN_FPS:2d} s')
     print('total seconds to generate:', tot)
+
+# Shots the tracker follows in two parts (film frame where the second part starts): in S12 the two cross and
+# the man is hidden almost completely around frame 1580. A tracker follows somebody into such a moment much
+# better than out of it, so each side of it is tracked towards it (seg_sam2.py --cut).
+TRACK_CUTS = {'S12': 1581}

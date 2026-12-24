@@ -9,7 +9,7 @@ ap.add_argument('video'); ap.add_argument('roles'); ap.add_argument('out')
 ap.add_argument('--cols', type=int, default=3); ap.add_argument('--w', type=int, default=640)
 ap.add_argument('frames', nargs='+', type=int)
 a = ap.parse_args()
-r = np.load(a.roles)
+r = dict(np.load(a.roles))          # read once: indexing the archive decompresses the whole array
 tiles = []
 k3 = np.ones((3, 3), np.uint8)
 for f in a.frames:

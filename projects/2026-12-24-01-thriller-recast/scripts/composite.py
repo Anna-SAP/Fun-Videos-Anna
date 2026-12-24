@@ -16,7 +16,9 @@ carried through as the decoder's own YUV samples. Steps:
   4. mask    woman in the source OR woman in the generated frame, with a margin (3..16 px, wider in
              close-ups), grown over neighbouring pixels the model changed, soft edge; the man's own pixels
              (what the source shows of him and the new woman does not cover) are excluded: the replacement
-             fades out within 3 px of his outline; plus the subtitle boxes
+             fades out within 3 px of his outline, except where the picture changed right at that outline
+             (strands of the original woman's hair lying over him; at most --man-band px); plus the
+             subtitle boxes
   5. mark    the two static watermarks are inpainted from their surroundings
   6. write   lossless YUV 4:2:0 frames, one per source frame, plus the alpha used
 
@@ -172,6 +174,8 @@ def main():
     ap.add_argument('--out', default=f'{ROOT}/work/comp')
     ap.add_argument('--diff', type=float, default=16.0, help='threshold for growing the mask over changed pixels')
     ap.add_argument('--no-grow', action='store_true')
+    ap.add_argument('--man-band', type=int, default=8,
+                    help='how far (px) changed pixels may be replaced inside the man, along his outline next to her')
     ap.add_argument('--support', type=int, default=3000,
                     help='edge pixels (half size) a frame needs outside the woman for its placement fit to count')
     a = ap.parse_args()
@@ -364,7 +368,10 @@ def main():
         if not a.no_grow and (core.any() or Bo[i].any()):
             diff = cv2.GaussianBlur(np.abs(o - g).max(2), (0, 0), 1.5)
             band = (cv2.dilate(core.astype(np.uint8), ellipse(61)) > 0) | Bo[i]
-            inside_man = cv2.erode(man_keep.astype(np.uint8), ellipse(7)) > 0
+            # along his outline next to her, up to --man-band px into him may still be replaced, but only where
+            # the picture really changed there (loose strands of the original woman's hair lying over him)
+            rm = int(np.clip(min(r, a.man_band), 1, 16))
+            inside_man = cv2.erode(man_keep.astype(np.uint8), ellipse(2 * rm + 1)) > 0
             cand = (diff > a.diff) & band & ~inside_man
             if hulls[i] is not None:
                 cand &= ~hulls[i]
@@ -376,6 +383,7 @@ def main():
             keep[0] = False
             grown = keep[labels]
             grown = cv2.morphologyEx(grown.astype(np.uint8), cv2.MORPH_CLOSE, ellipse(7)) > 0
+            man_keep = man_keep & ~grown
         alpha = soft_edge(grown, 4.0, 6.0) if grown.any() else np.zeros((H, W), np.float32)
         if man_keep.any():  # fade the replacement out over the first 3 px inside the man, not 10 px into him
             tk = np.clip(cv2.distanceTransform(man_keep.astype(np.uint8), cv2.DIST_L2, 5) / 3.0, 0.0, 1.0)
