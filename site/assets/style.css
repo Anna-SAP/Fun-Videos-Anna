@@ -523,6 +523,11 @@ code {
     grid-column: span 3;
     --pw: min(100%, calc((100% - 2 * clamp(14px, 1.8vw, 28px)) * 256 / 243));
   }
+  /* A 16:9 work that opens a row: takes the four 9:16 columns, drawn as wide as the 256fr one */
+  .work--wide.work--lead {
+    grid-column: 1 / span 4; align-items: flex-start;
+    --pw: calc((100% - 3 * clamp(14px, 1.8vw, 28px)) * 256 / 324);
+  }
 }
 
 @media (max-width: 900px) {
