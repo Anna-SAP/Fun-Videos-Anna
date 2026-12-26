@@ -76,5 +76,6 @@ git lfs pull --include "projects/2026-10-19-01-*"                   # 之后按�
 | 天坑鹰猎 | 剧集片段、配乐、字体 | 用户上传的《天坑鹰猎》第 9 集片段（文件名标注 28m39s–37m08s，带中文硬字幕）；Kevin MacLeod 的 *Sneaky Snitch*、*Fluffing a Duck*（incompetech.com，CC BY 4.0，发布时需署名）；ZCOOL KuaiLe、Ma Shan Zheng、Noto Sans SC（Google Fonts，SIL OFL） | 片段 720×406 / 3:18 / 17.5 MB；配乐 5.5 MB + 2.7 MB |
 | AI 意识 | 访谈整集 | *The Joe Rogan Experience* #2541 · Thomas Campbell，[YouTube v2oBLSDCZaY](https://www.youtube.com/watch?v=v2oBLSDCZaY) | `Joe Rogan Experience #2541 - Thomas Campbell.mp4` / 1.16 GB |
 | 上岸短评 | 纪录片画面和三段原声 | BBC News 中文 [《上岸》千万中国毕业生求职记](https://youtu.be/4QO1Io4IrOE) | `「上岸」：千萬中國畢業生求職記 揭開國企招聘騙局－ BBC News 中文.mp4` / 01:09:36 / 463.7 MB |
+| Love Options | 两段翻唱舞台 | BESTie，MBC《Show! 音乐中心》2026-10-31（录屏，约 12.4 fps）；TWS，KBS《Music Bank 全球庆典 in Japan》（带粉丝站水印的多角度剪辑） | webm 94 s / 1920×1080；mp4 95 s / 2048×1080 |
 
 成片里包含这些素材的片段（NEON 和 NEON ×3 的 MV、卡通、舞台画面，NEON 双马尾的卡通画面和 MV 音轨，两条访谈实证版里的访谈原声，剑来 · 陈平安的预告画面和原声；The Moment 的两版用整首原曲做音轨，歌词版的画面里有全部歌词；WinWin 混剪是那段混剪本身重做衔接，三支 MV 的画面和原声都在，第三段的 SM 台标原样保留；Bring Jensen Back 用整首歌做音轨，画面里有全部歌词和用户提供的人物照片；天坑鹰猎是那段剧集片段的重新剪辑，画面和对白都来自原片，配乐是两首 CC BY 曲子）。NEON 双马尾的 `materials/kling/` 是 Kling 在卡通版画面上改出来的，同样是衍生作品。本库是公开仓库，素材版权归原作者所有，这里只作个人学习记录。
